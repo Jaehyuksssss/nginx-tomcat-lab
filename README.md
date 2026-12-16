@@ -1,17 +1,39 @@
-# Nginx & Tomcat Lab
+# nginx-tomcat-lab
 
-Target architecture for an offline installation on a single Ubuntu 22.04 host without sudo.
+Nginx as a reverse proxy for two Tomcat instances on a single host.
+
+## Architecture
 
 ```mermaid
-flowchart LR
-  subgraph Host["Ubuntu 22.04 · x86_64"]
-    C["Local client"] --> N["Nginx :18080"]
-    N -->|"/"| F["Static files · app/ffw"]
-    N -->|"/api/"| A["Tomcat was01 :28080"]
-    N -->|"/api/"| B["Tomcat was02 :28081"]
-  end
+flowchart TD
+    Client --> Nginx["Nginx :18080"]
+    Nginx -->|"/"| Static["Static files"]
+    Nginx -->|"/api/"| WAS01["Tomcat 01 :28080"]
+    Nginx -->|"/api/"| WAS02["Tomcat 02 :28081"]
 ```
 
-Nginx serves static files and balances API requests across two Tomcat instances. Each runs in its own JVM with a separate `CATALINA_BASE` and a shared `CATALINA_HOME`.
+## Environment
 
-[Architecture & deployment](docs/architecture.md) · [Runbook](docs/runbook.md)
+- Ubuntu 22.04 LTS (x86_64)
+- OpenJDK 17 (planned)
+- Nginx
+- Apache Tomcat
+- Offline installation without root privileges
+
+## Directory Layout
+
+```text
+~/won-lab/
+├── mw/
+│   ├── java/
+│   ├── nginx/
+│   └── tomcat/
+│       ├── engine/
+│       └── instances/
+│           ├── was01/
+│           └── was02/
+├── app/
+├── logs/
+├── scripts/
+└── backup/
+```
